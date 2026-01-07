@@ -1,0 +1,32 @@
+plugins {
+    id 'java'
+}
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    testImplementation 'org.testng:testng:7.10.2'
+
+    testImplementation 'io.rest-assured:rest-assured:5.5.0'
+    testImplementation 'io.rest-assured:json-path:5.5.0'
+
+    // Allure
+    testImplementation 'io.qameta.allure:allure-testng:2.29.0'
+    testImplementation 'io.qameta.allure:allure-rest-assured:2.29.0'
+
+    // Biar warning SLF4J hilang (opsional)
+    testImplementation 'org.slf4j:slf4j-simple:2.0.13'
+}
+
+test {
+    useTestNG() {
+        suites 'src/test/resources/testng.xml'
+    }
+    testLogging {
+        events "passed", "skipped", "failed"
+        showStandardStreams = true
+    }
+}
+
